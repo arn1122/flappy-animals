@@ -1,0 +1,47 @@
+/* Estilos simples y agradable para el juego */
+:root{
+  --bg-top: #7ec0ff;
+  --bg-bottom: #cfeeff;
+  --ground: #8b5a2b;
+  --accent: #ffcccb;
+}
+html,body{height:100%;margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:linear-gradient(var(--bg-top),var(--bg-bottom));}
+.container{max-width:520px;margin:28px auto;padding:18px;text-align:center}
+h1{margin:0 0 12px;font-size:20px;color:#14384a}
+canvas{display:block;margin:0 auto;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.15);background:linear-gradient(#aee6ff,#e9f9ff)}
+.hint{color:#14384a;opacity:0.85}
+kbd{background:#fff;padding:4px 8px;border-radius:6px;border:1px solid rgba(0,0,0,0.08)}
+
+/* Estilos para la pantalla de inicio (menu) */
+.menu{background:rgba(255,255,255,0.9);padding:14px;border-radius:10px;margin-bottom:10px}
+.choices{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.choice{background:#fff;border:1px solid rgba(0,0,0,0.08);padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px;width:110px}
+.choice img{width:68px;height:68px}
+.choice div{font-size:14px;color:#14384a}
+.choice:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,0.08)}
+.small{font-size:13px}
+
+/* Modal de login */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.45)}
+.modal-content{background:#fff;padding:18px;border-radius:10px;min-width:280px;max-width:360px;box-shadow:0 12px 30px rgba(0,0,0,0.25)}
+.modal-content h2{margin-top:0}
+.modal-content label{display:block;margin:8px 0;color:#14384a}
+.modal-content input{width:100%;padding:8px;border-radius:6px;border:1px solid rgba(0,0,0,0.12)}
+.modal-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.modal-actions button{background:#3b973b;color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+.error{color:#b00020;min-height:20px}
+
+/* Ocultar modal por defecto desde CSS (script lo mostrará) */
+.modal.hidden{display:none}
+
+.greeting{color:#14384a;margin-bottom:8px}
+
+.hidden{display:none}
+.btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.08);padding:6px 10px;border-radius:8px;cursor:pointer}
+#signOutBtn{background:#fff;border:1px solid rgba(0,0,0,0.08);padding:6px 10px;border-radius:8px;cursor:pointer}
+
+/* Ajustes responsive */
+@media (max-width:520px){
+  .container{padding:12px}
+  canvas{width:92%;height:auto}
+}

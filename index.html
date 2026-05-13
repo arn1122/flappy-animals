@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flappy Bird - Simple</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Flappy Animal</h1>
+    <div id="greeting" class="greeting" aria-live="polite"></div>
+
+    <!-- Pantalla de inicio: elegir animal -->
+    <div id="menu" class="menu">
+      <p>Elige un animal para jugar</p>
+      <div class="choices">
+        <button class="choice" data-animal="pig"><img src="imagen/pig.svg" alt="Cerdo"><div>Cerdo</div></button>
+        <button class="choice" data-animal="dog"><img src="imagen/dog.svg" alt="Perro"><div>Perro</div></button>
+        <button class="choice" data-animal="cat"><img src="imagen/cat.svg" alt="Gato"><div>Gato</div></button>
+        <button class="choice" data-animal="rabbit"><img src="imagen/rabbit.svg" alt="Conejo"><div>Conejo</div></button>
+      </div>
+      <p class="hint">Presiona una opción para empezar</p>
+    </div>
+
+    <div style="text-align:right;margin-top:8px;">
+      <button id="signOutBtn" class="hidden">Cerrar sesión</button>
+      <button id="leaderboardBtn" class="hidden">Ranking</button>
+    </div>
+
+    <!-- Canvas donde se dibuja el juego -->
+    <canvas id="game" width="480" height="640" aria-label="Juego Flappy"></canvas>
+    <p class="hint small">Presiona <kbd>Space</kbd> o haz clic para volar</p>
+  </main>
+
+  <!-- Panel de Game Over in-page (aparece al morir) -->
+  <div id="gameOverPanel" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <div class="modal-content">
+      <h2 id="gameOverTitle">Has muerto</h2>
+      <p id="finalScoreText">Tu puntuación: 0</p>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+        <button id="viewRankingAfterDeath">Ver ranking</button>
+        <button id="playAgainBtn">Jugar de nuevo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de login (bloquea hasta iniciar sesión) -->
+  <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-content">
+      <h2 id="loginTitle">Acceso requerido</h2>
+      <p>Para jugar debes iniciar sesión con tu cuenta de Google.</p>
+      <div id="loginError" class="error" aria-live="polite"></div>
+      <div style="text-align:center;margin-top:8px">
+        <button id="googleSign" type="button">Entrar con Google</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de ranking -->
+  <div id="leaderboardModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="leaderboardTitle">
+    <div class="modal-content">
+      <h2 id="leaderboardTitle">Ranking - Mejores puntuaciones</h2>
+      <div style="margin-bottom:8px;">
+        <button id="refreshLeaderboard">Actualizar</button>
+        <button id="closeLeaderboard" style="float:right;">Cerrar</button>
+      </div>
+      <ol id="leaderboardList" style="padding-left:20px; max-height:320px; overflow:auto;"></ol>
+      <p class="hint small">Los puntajes se muestran en orden descendente. Solo aparecen usuarios que hayan jugado y guardado su puntuación.</p>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
